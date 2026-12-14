@@ -382,6 +382,9 @@ class FullSolrIndexJob extends AbstractQueuedJob
      */
     public function getService(): SolrCoreService
     {
+        if (!$this->service) {
+            $this->setService(Injector::inst()->get(SolrCoreService::class));
+        }
         return $this->service;
     }
 
